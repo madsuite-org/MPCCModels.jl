@@ -1,3 +1,8 @@
+import ADNLPModels
+using MPCCModels
+import NLPModels
+using Test
+
 """
     SimpleMPCCModel <: AbstractMPCCModel
 
@@ -46,4 +51,10 @@ function SimpleMPCCModel2(T::Type)
 
     # Test MPCCVarVar
     return MPCCModel(nlp_vv, ind_vcc1, ind_vcc2)
+end
+
+@testset "Variable bounds" begin
+    @test NLPModels.has_bounds(SimpleMPCCModel(Float64))
+    nlp = ADNLPModels.ADNLPModel(sum, zeros(1))
+    @test !NLPModels.has_bounds(MPCCModel(nlp, Int[], Int[]))
 end

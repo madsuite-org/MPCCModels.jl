@@ -66,3 +66,7 @@ for field in fieldnames(NLPModelMeta) ∪ fieldnames(MPCCModelMeta)
         @eval export $meth
     end
 end
+
+function NLPModels.has_bounds(mpcc::AbstractMPCCModel)
+    return NLPModels.has_bounds(mpcc.meta)
+end
